@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SpeedBox - Nova Entrega</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.13.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.13.1/firebase-firestore-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.13.1/firebase-auth-compat.js"></script>
+</head>
+<body class="min-h-screen bg-gradient-to-b from-[#4A0D73] via-[#7C2A9E] to-[#A84BCA] flex flex-col">
+  <header class="px-6 py-3 text-xs text-purple-100 flex justify-between items-center">
+    <a href="menu.html"
+      class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-purple-200/70 bg-white/10 text-[11px] text-purple-50 hover:bg-white/20 hover:border-white transition">
+      <span class="text-sm">←</span>
+      <span>Voltar</span>
+    </a>
+  </header>
+
+
+  <main class="flex-1 flex items-start justify-center px-4 pb-10">
+    <div class="w-full max-w-5xl bg-white rounded-2xl shadow-xl border border-purple-200 mt-4 p-8 space-y-6">
+      <header>
+        <h1 class="text-2xl font-semibold text-purple-900">Cadastrar Nova Entrega</h1>
+        <p class="text-sm text-purple-500">
+          Agende um novo fluxo de entrega para seu produto.
+        </p>
+      </header>
+
+      <form id="shipment-form" class="space-y-6 text-xs">
+        <section class="space-y-3">
+          <h2 class="text-sm font-semibold text-purple-900">Remetente</h2>
+          <div class="grid gap-3 md:grid-cols-2">
+            <div>
+              <label class="block mb-1 text-purple-900">Nome do Remetente*</label>
+              <input name="senderName"
+                class="w-full rounded-full border border-purple-300 px-4 py-2 text-sm" required />
+            </div>
+            <div>
+              <label class="block mb-1 text-purple-900">CPF/CNPJ do Remetente</label>
+              <input name="senderDocument"
+                class="w-full rounded-full border border-purple-300 px-4 py-2 text-sm" />
+            </div>
+          </div>
+        </section>
+
+        <section class="space-y-3">
+          <h2 class="text-sm font-semibold text-purple-900">Destinatário</h2>
+          <div class="grid gap-3 md:grid-cols-2">
+            <div>
+              <label class="block mb-1 text-purple-900">Nome do Destinatário*</label>
+              <input name="recipientName"
+                class="w-full rounded-full border border-purple-300 px-4 py-2 text-sm" required />
+            </div>
+            <div>
+              <label class="block mb-1 text-purple-900">CPF/CNPJ do Destinatário*</label>
+              <input name="recipientDocument"
+                class="w-full rounded-full border border-purple-300 px-4 py-2 text-sm" required />
+            </div>
+          </div>
+        </section>
+
+        <section class="space-y-3">
+          <h2 class="text-sm font-semibold text-purple-900">Endereço de Entrega</h2>
+          <div class="grid gap-3 md:grid-cols-3">
+            <div>
+              <label class="block mb-1 text-purple-900">CEP</label>
+              <input name="cep"
+                class="w-full rounded-full border border-purple-300 px-4 py-2 text-sm" />
+            </div>
+            <div>
+              <label class="block mb-1 text-purple-900">Cidade*</label>
+              <input name="city"
+                class="w-full rounded-full border border-purple-300 px-4 py-2 text-sm" required />
+            </div>
+            <div>
+              <label class="block mb-1 text-purple-900">UF*</label>
+              <input name="state"
+                class="w-full rounded-full border border-purple-300 px-4 py-2 text-sm" required />
+            </div>
+          </div>
+          <div class="grid gap-3 md:grid-cols-3">
+            <div class="md:col-span-2">
+              <label class="block mb-1 text-purple-900">Rua*</label>
+              <input name="street"
+                class="w-full rounded-full border border-purple-300 px-4 py-2 text-sm" required />
+            </div>
+            <div>
+              <label class="block mb-1 text-purple-900">Número</label>
+              <input name="number"
+                class="w-full rounded-full border border-purple-300 px-4 py-2 text-sm" />
+            </div>
+          </div>
+          <div>
+            <label class="block mb-1 text-purple-900">Bairro</label>
+            <input name="district"
+              class="w-full rounded-full border border-purple-300 px-4 py-2 text-sm" />
+          </div>
+        </section>
+
+        <section class="space-y-3">
+          <h2 class="text-sm font-semibold text-purple-900">Informações da Entrega</h2>
+          <div class="grid gap-3 md:grid-cols-3">
+            <div>
+              <label class="block mb-1 text-purple-900">Nº da Nota / Pedido*</label>
+              <input name="orderNumber"
+                class="w-full rounded-full border border-purple-300 px-4 py-2 text-sm" required />
+            </div>
+            <div>
+              <label class="block mb-1 text-purple-900">Previsão de entrega</label>
+              <input name="eta" type="date"
+                class="w-full rounded-full border border-purple-300 px-4 py-2 text-sm" />
+            </div>
+            <div>
+              <label class="block mb-1 text-purple-900">Status</label>
+              <select name="status"
+                class="w-full rounded-full border border-purple-300 px-4 py-2 text-sm">
+                <option value="PEDIDO CADASTRADO">PEDIDO CADASTRADO</option>
+                <option value="EM TRANSITO">EM TRANSITO</option>
+                <option value="ENTREGUE">ENTREGUE</option>
+                <option value="ATRASADO">ATRASADO</option>
+                <option value="EXTRAVIADO">EXTRAVIADO</option>
+              </select>
+            </div>
+          </div>
+          <div>
+            <label class="block mb-1 text-purple-900">Descrição</label>
+            <input name="description"
+              class="w-full rounded-full border border-purple-300 px-4 py-2 text-sm" />
+          </div>
+        </section>
+
+        <p id="shipment-message" class="text-xs hidden"></p>
+
+        <div class="pt-2 flex justify-center">
+          <button type="submit"
+            class="px-10 py-2 rounded-full bg-purple-500 text-white text-sm font-semibold shadow">
+            Salvar
+          </button>
+        </div>
+      </form>
+    </div>
+  </main>
+
+  <footer class="text-[11px] text-purple-200 text-center pb-3">
+    SpeedBox © 2025 - PRÁTICA PROFISSIONAL: PROJETO DE SOFTWARE
+  </footer>
+
+  <script type="module">
+  import "./js/config/firebaseConfig.js";
+  import { auth } from "./js/config/firebaseConfig.js";
+  import { onAuthChange } from "./js/services/authService.js";
+  import { createShipment } from "./js/services/shipmentService.js";
+  import { normalizeDocument } from "./js/utils/formatters.js";
+  import { getCurrentUserProfile } from "./js/services/profileService.js";
+
+  const form = document.getElementById("shipment-form");
+  const msgEl = document.getElementById("shipment-message");
+
+  let currentUser = null;
+  let currentUserName = "";
+
+  function showMessage(msg, isError = false) {
+    if (!msgEl) return;
+    msgEl.textContent = msg;
+    msgEl.classList.remove("hidden");
+    msgEl.classList.toggle("text-red-500", isError);
+    msgEl.classList.toggle("text-emerald-500", !isError);
+  }
+
+  function clearMessage() {
+    if (!msgEl) return;
+    msgEl.classList.add("hidden");
+    msgEl.textContent = "";
+  }
+
+  function requireAuth() {
+    onAuthChange(async (user) => {
+      if (!user) {
+        window.location.href = "index.html";
+        return;
+      }
+
+      currentUser = user;
+
+      try {
+        const profile = await getCurrentUserProfile().catch(() => null);
+        if (profile?.name) {
+          currentUserName = profile.name;
+        } else {
+          currentUserName = user.email || "";
+        }
+      } catch {
+        currentUserName = user.email || "";
+      }
+    });
+  }
+
+  form.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    clearMessage();
+
+    const data = Object.fromEntries(new FormData(form).entries());
+
+    const customerDoc = normalizeDocument(data.recipientDocument || "");
+    if (!customerDoc) {
+      showMessage("Informe um CPF/CNPJ válido para o destinatário.", true);
+      return;
+    }
+
+    const shipment = {
+      orderNumber: data.orderNumber,
+      customerDocument: customerDoc,
+      description: data.description || `Entrega para ${data.recipientName}`,
+      status: data.status || "PEDIDO CADASTRADO",
+      currentLocation: `${data.city || ""} - ${data.state || ""}`,
+      eta: data.eta ? new Date(data.eta + "T00:00:00").toISOString() : null,
+      senderName: data.senderName,
+      senderDocument: data.senderDocument || "",
+      recipientName: data.recipientName,
+      recipientDocument: customerDoc,
+      address: {
+        cep: data.cep || "",
+        city: data.city || "",
+        state: data.state || "",
+        street: data.street || "",
+        number: data.number || "",
+        district: data.district || "",
+      },
+      // create by
+      createdBy: currentUserName || (currentUser?.email || ""),
+      createdByUid: currentUser?.uid || null,
+    };
+
+    try {
+      await createShipment(shipment);
+      form.reset();
+      showMessage("Entrega cadastrada com sucesso.");
+    } catch (err) {
+      console.error(err);
+      showMessage("Erro ao salvar entrega. Tente novamente.", true);
+    }
+  });
+
+  requireAuth();
+</script>
+
+</body>
+</html>

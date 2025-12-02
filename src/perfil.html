@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SpeedBox - Meu Perfil</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.13.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.13.1/firebase-firestore-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.13.1/firebase-auth-compat.js"></script>
+</head>
+<body class="min-h-screen bg-gradient-to-b from-[#4A0D73] via-[#7C2A9E] to-[#A84BCA] flex flex-col">
+      <header class="px-6 py-3 text-xs text-purple-100 flex justify-between items-center">
+        <a href="menu.html"
+          class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-purple-200/70 bg-white/10 text-[11px] text-purple-50 hover:bg-white/20 hover:border-white transition">
+          <span class="text-sm">←</span>
+          <span>Voltar</span>
+        </a>
+
+        <button id="logout-btn"
+          class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-red-200/80 bg-red-500/90 text-[11px] text-white hover:bg-red-400 transition">
+          <span class="text-sm">⎋</span>
+          <span>Sair</span>
+        </button>
+      </header>
+
+  <main class="flex-1 flex items-start justify-center px-4 pb-10">
+    <div class="w-full max-w-5xl bg-white rounded-2xl shadow-xl border border-purple-200 mt-4 p-8 space-y-8">
+      <section class="space-y-4">
+        <h2 class="text-sm font-semibold text-purple-900">Informações pessoais</h2>
+        <form id="profile-form" class="space-y-4 text-xs">
+          <div class="grid gap-4 md:grid-cols-2">
+            <div>
+              <label class="block mb-1 text-purple-900">Nome completo</label>
+              <input name="name"
+                class="w-full rounded-full border border-purple-300 px-4 py-2 text-sm" />
+            </div>
+            <div>
+              <label class="block mb-1 text-purple-900">Telefone</label>
+              <input name="phone"
+                class="w-full rounded-full border border-purple-300 px-4 py-2 text-sm" />
+            </div>
+          </div>
+          <div>
+            <label class="block mb-1 text-purple-900">E-mail de acesso</label>
+            <input id="profile-email" type="email" readonly
+              class="w-full rounded-full border border-purple-200 bg-purple-50 px-4 py-2 text-sm text-purple-700" />
+          </div>
+          <p id="profile-message" class="text-xs hidden"></p>
+          <button type="submit"
+            class="mt-2 px-8 py-2 rounded-full bg-purple-500 text-white text-sm font-semibold shadow">
+            Salvar perfil
+          </button>
+        </form>
+      </section>
+
+      <section class="space-y-4">
+        <h2 class="text-sm font-semibold text-purple-900">Alterar senha</h2>
+        <form id="password-form" class="space-y-4 text-xs max-w-md">
+          <div>
+            <label class="block mb-1 text-purple-900">Nova senha</label>
+            <input name="newPassword" type="password"
+              class="w-full rounded-full border border-purple-300 px-4 py-2 text-sm" />
+          </div>
+          <div>
+            <label class="block mb-1 text-purple-900">Confirmar nova senha</label>
+            <input name="confirmPassword" type="password"
+              class="w-full rounded-full border border-purple-300 px-4 py-2 text-sm" />
+          </div>
+          <p class="text-[11px] text-purple-500">
+            Por segurança, você pode precisar entrar novamente antes de alterar a senha.
+          </p>
+          <p id="password-message" class="text-xs hidden"></p>
+          <button type="submit"
+            class="mt-1 px-8 py-2 rounded-full bg-purple-500 text-white text-sm font-semibold shadow">
+            Alterar senha
+          </button>
+        </form>
+      </section>
+    </div>
+  </main>
+
+  <footer class="text-[11px] text-purple-200 text-center pb-3">
+    SpeedBox © 2025 - PRÁTICA PROFISSIONAL: PROJETO DE SOFTWARE
+  </footer>
+
+  <script type="module" src="./js/main-perfil.js"></script>
+</body>
+</html>
