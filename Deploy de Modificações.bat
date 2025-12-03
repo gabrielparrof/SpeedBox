@@ -1,4 +1,0 @@
-firebase deploy --only hosting
-
-
-
